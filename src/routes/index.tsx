@@ -50,7 +50,7 @@ function HomePage() {
     <main>
       <section className="relative isolate overflow-hidden">
         <img
-          src={home.hero_image as string}
+          src={home.hero_image}
           alt="Elevated steel water tower installed by Brillianz Engineering Works"
           className="absolute inset-0 size-full object-cover"
           fetchPriority="high"
@@ -81,7 +81,7 @@ function HomePage() {
 
       <section className="border-b border-border bg-surface">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-14 md:grid-cols-4">
-          {(home.stats as { label: string; value: number; suffix: string }[]).map((s) => (
+          {home.stats.map((s) => (
             <div key={s.label}>
               <p className="text-4xl font-black text-primary">
                 {s.value}
