@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { seedSettings, seedServices, seedProjects, seedTestimonials } from "@/data/content";
 
@@ -63,18 +63,18 @@ function HomePage() {
           </h1>
           <p className="max-w-2xl text-lg text-primary-foreground/85">{home.subheadline}</p>
           <div className="flex flex-wrap gap-4">
-            <Link
-              to="/contact"
+            <a
+              href="/contact"
               className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[image:var(--gradient-accent)] px-6 font-semibold text-accent-foreground"
             >
               {home.primary_cta} <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              to="/projects"
+            </a>
+            <a
+              href="/projects"
               className="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary-foreground/40 px-6 font-semibold text-primary-foreground"
             >
               {home.secondary_cta}
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -97,10 +97,9 @@ function HomePage() {
         <h2 className="max-w-2xl text-3xl font-black md:text-4xl">What we build</h2>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {seedServices.map((s) => (
-            <Link
+            <a
               key={s.slug}
-              to="/services/$slug"
-              params={{ slug: s.slug }}
+              href={`/services/${s.slug}`}
               className="group overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:shadow-[var(--shadow-lift)]"
             >
               <div className="aspect-[4/3] overflow-hidden">
@@ -115,7 +114,7 @@ function HomePage() {
                 <h3 className="text-lg font-bold">{s.title}</h3>
                 <p className="text-sm text-muted-foreground">{s.summary}</p>
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       </section>
@@ -128,7 +127,7 @@ function HomePage() {
               .filter((p) => p.featured)
               .slice(0, 3)
               .map((p) => (
-                <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} className="group block">
+                <a key={p.slug} href={`/projects/${p.slug}`} className="group block">
                   <div className="aspect-[4/5] overflow-hidden rounded-xl">
                     <img
                       src={p.cover_url}
@@ -139,7 +138,7 @@ function HomePage() {
                   </div>
                   <h3 className="mt-4 font-bold">{p.title}</h3>
                   <p className="text-sm text-primary-foreground/70">{p.summary}</p>
-                </Link>
+                </a>
               ))}
           </div>
         </div>
