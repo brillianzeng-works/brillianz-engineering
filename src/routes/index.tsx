@@ -2,8 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { seedSettings, seedServices, seedProjects, seedTestimonials } from "@/data/content";
 
-const company = seedSettings.find((s) => s.key === "company")!.value as Record<string, string>;
-const home = seedSettings.find((s) => s.key === "home")!.value as Record<string, any>;
+type Company = {
+  name: string;
+  phone: string;
+  whatsapp: string;
+  service_area: string;
+  hours: string;
+};
+type Home = {
+  eyebrow: string;
+  headline: string;
+  subheadline: string;
+  primary_cta: string;
+  secondary_cta: string;
+  hero_image: string;
+  stats: { label: string; value: number; suffix: string }[];
+};
+const company = seedSettings.find((s) => s.key === "company")!.value as unknown as Company;
+const home = seedSettings.find((s) => s.key === "home")!.value as unknown as Home;
 
 export const Route = createFileRoute("/")({
   head: () => ({
