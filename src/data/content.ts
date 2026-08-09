@@ -31,10 +31,10 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
   {
     key: "home",
     value: {
-      eyebrow: "Registered engineering contractor · Kenya",
-      headline: "Water towers, solar, plumbing and finishes built to last.",
+      eyebrow: "Engineering contractor · Eldoret, Kenya",
+      headline: "Engineering, Solar, Electrical, Plumbing & Finishing Excellence Across Kenya.",
       subheadline:
-        "Brillianz Engineering Works designs, fabricates and installs elevated water storage, solar power, plumbing, electrical and tiling works for homes, schools, farms and commercial sites across Kenya.",
+        "Based in Eldoret, Brillianz Engineering Works designs, fabricates and installs elevated water storage, solar power, plumbing, electrical and tiling works for homes, schools, farms and commercial sites countrywide.",
       primary_cta: "Request a site visit",
       secondary_cta: "See our work",
       hero_image: towers[24] ?? towers[0],
