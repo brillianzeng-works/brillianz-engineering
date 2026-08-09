@@ -412,7 +412,7 @@ export const seedFaqs = [
   {
     question: "Which areas do you cover?",
     answer:
-      "We are based in Nakuru and work across Kenya, including Nairobi and the surrounding counties. For sites further out we quote mobilisation separately so there are no hidden costs.",
+      "We are based in Eldoret and work across Kenya, including Uasin Gishu, Trans Nzoia, Kakamega, Nakuru and Nairobi. For sites further out we quote mobilisation separately so there are no hidden costs.",
     sort: 1,
   },
   {
