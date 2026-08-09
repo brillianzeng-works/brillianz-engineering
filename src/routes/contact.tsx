@@ -244,8 +244,8 @@ function ContactPage() {
           </div>
           <div className="overflow-hidden rounded-xl border border-border">
             <iframe
-              title="Brillianz Engineering Works location map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=36.6%2C-1.42%2C37.05%2C-1.15&layer=mapnik"
+              title="Brillianz Engineering Works location map — Eldoret, Kenya"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=35.20%2C0.46%2C35.36%2C0.58&layer=mapnik&marker=0.5143%2C35.2698"
               loading="lazy"
               className="h-64 w-full border-0"
             />
