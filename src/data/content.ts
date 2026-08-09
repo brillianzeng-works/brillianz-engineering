@@ -22,10 +22,10 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
       tagline: "Engineering that holds up.",
       phone: "+254 718 774 575",
       whatsapp: "+254718774575",
-      email: "info@brillianzengineering.co.ke",
-      address: "Nakuru, Kenya",
+      email: "brillianzeng@gmail.com",
+      address: "Eldoret, Uasin Gishu County, Kenya",
       hours: "Mon – Sat, 8:00am – 6:00pm",
-      service_area: "Nakuru, Nairobi and the wider Kenyan market",
+      service_area: "Eldoret, Uasin Gishu and the wider Kenyan market",
     },
   },
   {
