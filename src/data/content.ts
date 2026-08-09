@@ -85,11 +85,11 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
   {
     key: "seo",
     value: {
-      site_title: "Brillianz Engineering Works | Water Towers, Solar, Plumbing & Electrical in Kenya",
+      site_title: "Brillianz Engineering Works | Water Towers, Solar, Plumbing & Electrical in Eldoret, Kenya",
       site_description:
-        "Kenyan engineering contractor for elevated steel water towers, solar power, plumbing, electrical installations and tiling. Request a site visit today.",
+        "Eldoret-based engineering contractor for elevated steel water towers, solar power, plumbing, electrical installations and tiling across Kenya. Request a site visit today.",
       keywords:
-        "water tower Kenya, steel tank stand, solar installation Kenya, plumbing contractor Nakuru, electrical contractor Kenya, tiling contractor",
+        "engineering contractor Eldoret, water tower Eldoret, steel tank stand Kenya, solar installation Eldoret, plumbing contractor Eldoret, electrical contractor Uasin Gishu, tiling contractor Eldoret",
     },
   },
   {
