@@ -64,10 +64,12 @@ export function StatCounter({
   label: string;
 }) {
   const { ref, inView } = useInView<HTMLDivElement>();
-  const [display, setDisplay] = useState(0);
+  // Start at the real value so SSR and pre-scroll renders never show "0".
+  const [display, setDisplay] = useState(value);
+  const animated = useRef(false);
 
   useEffect(() => {
-    if (!inView) return;
+    if (animated.current) return;
     const reduce =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -75,6 +77,8 @@ export function StatCounter({
       setDisplay(value);
       return;
     }
+    if (!inView) return;
+    animated.current = true;
     let frame = 0;
     const duration = 1400;
     const start = performance.now();
@@ -83,6 +87,7 @@ export function StatCounter({
       const eased = 1 - Math.pow(1 - p, 3);
       setDisplay(Math.round(value * eased));
       if (p < 1) frame = requestAnimationFrame(tick);
+      else setDisplay(value);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
