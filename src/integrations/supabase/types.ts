@@ -49,8 +49,10 @@ export type Database = {
           id: string
           message: string
           name: string
+          notes: string | null
           phone: string | null
           service: string | null
+          status: string
         }
         Insert: {
           created_at?: string
@@ -59,8 +61,10 @@ export type Database = {
           id?: string
           message: string
           name: string
+          notes?: string | null
           phone?: string | null
           service?: string | null
+          status?: string
         }
         Update: {
           created_at?: string
@@ -69,8 +73,10 @@ export type Database = {
           id?: string
           message?: string
           name?: string
+          notes?: string | null
           phone?: string | null
           service?: string | null
+          status?: string
         }
         Relationships: []
       }
@@ -331,6 +337,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_first_admin: { Args: never; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
