@@ -295,7 +295,6 @@ const SPECS: Record<Exclude<CmsTable, "leads">, { title: string; fields: FieldSp
 export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }) {
   const spec = SPECS[table];
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [openId, setOpenId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Row | null>(null);
   const { busy, message, run, setMessage } = useSaver();
 
@@ -306,7 +305,6 @@ export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }
 
   useEffect(() => {
     setRows(null);
-    setOpenId(null);
     setDraft(null);
     void reload();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -332,8 +330,7 @@ export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }
         <button
           type="button"
           onClick={() => {
-            setOpenId(null);
-            setDraft({ published: true, sort: rows.length + 1 });
+                    setDraft({ published: true, sort: rows.length + 1 });
           }}
           className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
         >
@@ -414,8 +411,7 @@ export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }
                 void run(async () => {
                   await saveRow(table, draft!);
                   setDraft(null);
-                  setOpenId(null);
-                  await reload();
+                                await reload();
                   return "Saved and live on the website.";
                 })
               }
@@ -427,8 +423,7 @@ export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }
               type="button"
               onClick={() => {
                 setDraft(null);
-                setOpenId(null);
-              }}
+                          }}
               className="text-sm font-semibold underline"
             >
               Cancel
@@ -454,7 +449,6 @@ export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }
                 <button
                   type="button"
                   onClick={() => {
-                    setOpenId(String(row["id"]));
                     setDraft(row);
                   }}
                   className="text-primary underline"
@@ -477,7 +471,6 @@ export function CollectionPanel({ table }: { table: Exclude<CmsTable, "leads"> }
           ))}
         </ul>
       )}
-      {openId && null}
     </div>
   );
 }
