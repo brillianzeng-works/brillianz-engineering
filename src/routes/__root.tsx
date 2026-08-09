@@ -99,11 +99,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Brillianz Engineering Works | Engineering that holds up" },
+      { title: "Brillianz Engineering Works | Engineering Contractor in Eldoret, Kenya" },
       {
         name: "description",
         content:
-          "Kenyan engineering contractor for elevated water towers, solar power, plumbing, electrical works and tiling.",
+          "Eldoret-based engineering contractor for elevated water towers, solar power, plumbing, electrical works and tiling across Kenya.",
       },
       { name: "author", content: "Brillianz Engineering Works" },
       { property: "og:site_name", content: "Brillianz Engineering Works" },
@@ -116,6 +116,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": "https://brillianz-engineering.lovable.app/#business",
+          name: "Brillianz Engineering Works",
+          description:
+            "Engineering contractor in Eldoret, Kenya delivering water towers, solar power, plumbing, electrical works and tiling.",
+          url: "https://brillianz-engineering.lovable.app",
+          telephone: "+254718774575",
+          email: "brillianzeng@gmail.com",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Eldoret",
+            addressRegion: "Uasin Gishu County",
+            addressCountry: "KE",
+          },
+          geo: { "@type": "GeoCoordinates", latitude: 0.5143, longitude: 35.2698 },
+          areaServed: { "@type": "Country", name: "Kenya" },
+          openingHours: "Mo-Sa 08:00-18:00",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

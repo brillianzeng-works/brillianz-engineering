@@ -22,19 +22,19 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
       tagline: "Engineering that holds up.",
       phone: "+254 718 774 575",
       whatsapp: "+254718774575",
-      email: "info@brillianzengineering.co.ke",
-      address: "Nakuru, Kenya",
+      email: "brillianzeng@gmail.com",
+      address: "Eldoret, Uasin Gishu County, Kenya",
       hours: "Mon – Sat, 8:00am – 6:00pm",
-      service_area: "Nakuru, Nairobi and the wider Kenyan market",
+      service_area: "Eldoret, Uasin Gishu and the wider Kenyan market",
     },
   },
   {
     key: "home",
     value: {
-      eyebrow: "Registered engineering contractor · Kenya",
-      headline: "Water towers, solar, plumbing and finishes built to last.",
+      eyebrow: "Engineering contractor · Eldoret, Kenya",
+      headline: "Engineering, Solar, Electrical, Plumbing & Finishing Excellence Across Kenya.",
       subheadline:
-        "Brillianz Engineering Works designs, fabricates and installs elevated water storage, solar power, plumbing, electrical and tiling works for homes, schools, farms and commercial sites across Kenya.",
+        "Based in Eldoret, Brillianz Engineering Works designs, fabricates and installs elevated water storage, solar power, plumbing, electrical and tiling works for homes, schools, farms and commercial sites countrywide.",
       primary_cta: "Request a site visit",
       secondary_cta: "See our work",
       hero_image: towers[24] ?? towers[0],
@@ -85,11 +85,11 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
   {
     key: "seo",
     value: {
-      site_title: "Brillianz Engineering Works | Water Towers, Solar, Plumbing & Electrical in Kenya",
+      site_title: "Brillianz Engineering Works | Water Towers, Solar, Plumbing & Electrical in Eldoret, Kenya",
       site_description:
-        "Kenyan engineering contractor for elevated steel water towers, solar power, plumbing, electrical installations and tiling. Request a site visit today.",
+        "Eldoret-based engineering contractor for elevated steel water towers, solar power, plumbing, electrical installations and tiling across Kenya. Request a site visit today.",
       keywords:
-        "water tower Kenya, steel tank stand, solar installation Kenya, plumbing contractor Nakuru, electrical contractor Kenya, tiling contractor",
+        "engineering contractor Eldoret, water tower Eldoret, steel tank stand Kenya, solar installation Eldoret, plumbing contractor Eldoret, electrical contractor Uasin Gishu, tiling contractor Eldoret",
     },
   },
   {
@@ -412,7 +412,7 @@ export const seedFaqs = [
   {
     question: "Which areas do you cover?",
     answer:
-      "We are based in Nakuru and work across Kenya, including Nairobi and the surrounding counties. For sites further out we quote mobilisation separately so there are no hidden costs.",
+      "We are based in Eldoret and work across Kenya, including Uasin Gishu, Trans Nzoia, Kakamega, Nakuru and Nairobi. For sites further out we quote mobilisation separately so there are no hidden costs.",
     sort: 1,
   },
   {
