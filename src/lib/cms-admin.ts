@@ -25,11 +25,16 @@ export const CMS_TABLES = [
 
 export type CmsTable = (typeof CMS_TABLES)[number];
 
+/** Checks whether the signed-in user actually holds the admin role (no self-granting). */
 export async function claimAdmin(): Promise<boolean> {
-  const { data, error } = await db.rpc("claim_first_admin");
+  const { data: userData } = await supabase.auth.getUser();
+  const userId = userData.user?.id;
+  if (!userId) return false;
+  const { data, error } = await db.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error) return false;
   return Boolean(data);
 }
+
 
 export async function listRows(table: CmsTable, orderBy = "sort"): Promise<Row[]> {
   const { data, error } = await db.from(table).select("*").order(orderBy, { ascending: true });
