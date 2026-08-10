@@ -47,8 +47,16 @@ function AdminLogin() {
     if (error) setMessage(error.message);
   };
 
+  const status = useServerFn(adminSetupStatus);
+  const setupQuery = useQuery({
+    queryKey: ["admin-setup-status"],
+    queryFn: () => status({}),
+    enabled: !signedIn,
+  });
+
   const field =
     "mt-2 w-full rounded-md border border-input bg-background px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
 
   return (
     <>
