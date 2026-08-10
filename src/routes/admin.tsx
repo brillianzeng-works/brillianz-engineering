@@ -130,7 +130,123 @@ function AdminLogin() {
             </button>
           </form>
         )}
+        {!signedIn && setupQuery.data?.needsSetup && (
+          <FirstAdminSetup
+            enabled={setupQuery.data.setupCodeConfigured}
+            fieldClass={field}
+            onDone={() => setupQuery.refetch()}
+          />
+        )}
       </section>
+    </>
+  );
+}
+
+function FirstAdminSetup({
+  enabled,
+  fieldClass,
+  onDone,
+}: {
+  enabled: boolean;
+  fieldClass: string;
+  onDone: () => void;
+}) {
+  const create = useServerFn(createFirstAdmin);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [setupCode, setSetupCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  if (done) {
+    return (
+      <div className="mt-10 rounded-xl border border-border bg-card p-8">
+        <h2 className="text-lg font-bold">Administrator account created</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Sign in above with the email and password you just chose.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-10 rounded-xl border border-border bg-card p-8">
+      <h2 className="text-lg font-bold">First-time setup</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        No administrator exists yet. Create the first administrator account using your private setup
+        code. This panel disappears permanently once an administrator exists.
+      </p>
+      {!enabled ? (
+        <p className="mt-4 text-sm text-destructive">
+          Setup is disabled until the private setup code is configured for this site.
+        </p>
+      ) : (
+        <form
+          className="mt-6"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBusy(true);
+            setError(null);
+            const result = await create({ data: { email, password, setupCode } });
+            setBusy(false);
+            if (result.ok) {
+              setDone(true);
+              onDone();
+            } else {
+              setError(result.error);
+            }
+          }}
+        >
+          <label htmlFor="setup-email" className="text-sm font-semibold">
+            Administrator email
+          </label>
+          <input
+            id="setup-email"
+            type="email"
+            required
+            autoComplete="email"
+            className={fieldClass}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <label htmlFor="setup-password" className="mt-6 block text-sm font-semibold">
+            Choose a password (minimum 12 characters)
+          </label>
+          <input
+            id="setup-password"
+            type="password"
+            required
+            minLength={12}
+            autoComplete="new-password"
+            className={fieldClass}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <label htmlFor="setup-code" className="mt-6 block text-sm font-semibold">
+            Setup code
+          </label>
+          <input
+            id="setup-code"
+            type="password"
+            required
+            className={fieldClass}
+            value={setupCode}
+            onChange={(e) => setSetupCode(e.target.value)}
+          />
+          {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
+          <button
+            type="submit"
+            disabled={busy}
+            className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-70"
+          >
+            {busy ? "Creating…" : "Create administrator"}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+
     </>
   );
 }
