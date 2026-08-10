@@ -246,7 +246,5 @@ function FirstAdminSetup({
       )}
     </div>
   );
-
-    </>
-  );
 }
+
