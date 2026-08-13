@@ -83,39 +83,51 @@ export type Database = {
       media: {
         Row: {
           alt: string | null
+          caption: string | null
           category: string
           created_at: string
+          featured: boolean
           id: string
           kind: string
           landscape: boolean
           poster_url: string | null
+          project_slug: string | null
           published: boolean
+          service_slug: string | null
           sort: number
           title: string | null
           url: string
         }
         Insert: {
           alt?: string | null
+          caption?: string | null
           category?: string
           created_at?: string
+          featured?: boolean
           id?: string
           kind?: string
           landscape?: boolean
           poster_url?: string | null
+          project_slug?: string | null
           published?: boolean
+          service_slug?: string | null
           sort?: number
           title?: string | null
           url: string
         }
         Update: {
           alt?: string | null
+          caption?: string | null
           category?: string
           created_at?: string
+          featured?: boolean
           id?: string
           kind?: string
           landscape?: boolean
           poster_url?: string | null
+          project_slug?: string | null
           published?: boolean
+          service_slug?: string | null
           sort?: number
           title?: string | null
           url?: string
