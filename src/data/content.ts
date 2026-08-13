@@ -31,19 +31,24 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
   {
     key: "home",
     value: {
-      eyebrow: "Engineering contractor · Eldoret, Kenya",
-      headline: "Engineering, Solar, Electrical, Plumbing & Finishing Excellence Across Kenya.",
+      eyebrow: "Brillianz Engineering Works · Eldoret, Kenya",
+      headline: "Professional Engineering & Construction Solutions",
       subheadline:
-        "Based in Eldoret, Brillianz Engineering Works designs, fabricates and installs elevated water storage, solar power, plumbing, electrical and tiling works for homes, schools, farms and commercial sites countrywide.",
-      primary_cta: "Request a site visit",
-      secondary_cta: "See our work",
+        "Based in Eldoret, Brillianz Engineering Works designs, fabricates and installs elevated water storage, solar power, plumbing, electrical and tiling works for homes, schools, farms and commercial sites.",
+      primary_cta: "Get a quote",
+      secondary_cta: "View our projects",
       hero_image: towers[24] ?? towers[0],
       about_image: general[10] ?? general[0],
-      stats: [
-        { label: "Projects delivered", value: 120, suffix: "+" },
-        { label: "Litres of storage installed", value: 500, suffix: "K+" },
-        { label: "Counties covered", value: 12, suffix: "" },
-        { label: "Years of field experience", value: 8, suffix: "+" },
+      // Numeric statistics are intentionally empty — add them from the dashboard
+      // once you have figures you are happy to publish.
+      stats: [],
+      trust: [
+        "Quality workmanship",
+        "Reliable service",
+        "Professional installation",
+        "Customer-focused approach",
+        "Safety-conscious work",
+        "Residential & commercial solutions",
       ],
       why: [
         {
@@ -58,7 +63,14 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
           title: "Finish that inspects well",
           body: "Clean welds, straight conduit, level tiles and pressure-tested lines — work that passes handover the first time.",
         },
+        {
+          title: "Clear quotations",
+          body: "Scope, materials and timelines written down before work starts, so there are no surprise variations.",
+        },
       ],
+      trust_title: "Why clients trust us",
+      trust_body:
+        "We work to a single standard on every site — residential or commercial, one trade or the full build.",
     },
   },
   {
@@ -74,14 +86,16 @@ export const seedSettings: { key: string; value: Record<string, unknown> }[] = [
         { title: "Local knowledge", body: "We build for Kenyan sites — borehole pressures, grid realities and local material supply." },
         { title: "Workmanship", body: "Our welds, conduits and joints are meant to be looked at closely." },
       ],
+      // Add real, verifiable credentials here from the dashboard (About page tab).
       certifications: [
-        "Occupational safety and health training (DOSH participation)",
         "Trained fabrication and installation crews",
-        "Fully insured site operations",
+        "Residential and commercial installations",
+        "Safety-conscious working practices on every site",
       ],
       image: general[3] ?? general[0],
     },
   },
+
   {
     key: "seo",
     value: {
