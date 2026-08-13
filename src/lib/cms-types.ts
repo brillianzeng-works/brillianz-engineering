@@ -18,6 +18,10 @@ export type MediaItem = {
   title?: string | null;
   alt?: string | null;
   poster_url?: string | null;
+  caption?: string | null;
+  featured?: boolean;
+  project_slug?: string | null;
+  service_slug?: string | null;
   landscape?: boolean;
   sort: number;
   published?: boolean;
@@ -95,6 +99,9 @@ export type HomeContent = {
   hero_image: string;
   about_image?: string;
   stats: { label: string; value: number; suffix: string }[];
+  trust?: string[];
+  trust_title?: string;
+  trust_body?: string;
   why: { title: string; body: string }[];
 };
 
@@ -104,6 +111,15 @@ export type AboutContent = {
   values: { title: string; body: string }[];
   certifications: string[];
   image: string;
+};
+
+export type SocialContent = {
+  facebook?: string;
+  instagram?: string;
+  linkedin?: string;
+  tiktok?: string;
+  youtube?: string;
+  x?: string;
 };
 
 export type SeoContent = {
@@ -140,10 +156,17 @@ export const homeContent = (c: SiteContent): HomeContent =>
   (c.settings["home"] ?? fallbackSettings["home"]) as unknown as HomeContent;
 export const aboutContent = (c: SiteContent): AboutContent =>
   (c.settings["about"] ?? fallbackSettings["about"]) as unknown as AboutContent;
+export const socialContent = (c: SiteContent): SocialContent =>
+  (c.settings["social"] ?? fallbackSettings["social"] ?? {}) as unknown as SocialContent;
 export const seoContent = (c: SiteContent): SeoContent =>
   (c.settings["seo"] ?? fallbackSettings["seo"]) as unknown as SeoContent;
 
-export const waLink = (whatsapp: string, text = "Hello Brillianz, I would like a quotation.") =>
+export const SITE_URL = "https://brillianz-engineering.lovable.app";
+
+export const WHATSAPP_MESSAGE =
+  "Hello Brillianz Engineering Works, I would like to request a quotation.";
+
+export const waLink = (whatsapp: string, text = WHATSAPP_MESSAGE) =>
   `https://wa.me/${(whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 
 export const CATEGORY_LABELS: Record<string, string> = {
@@ -152,7 +175,19 @@ export const CATEGORY_LABELS: Record<string, string> = {
   plumbing: "Plumbing",
   electrical: "Electrical",
   tiles: "Tiles & Finishes",
-  general: "General Works",
+  general: "General Fittings",
 };
+
+/** Fixed filter order used on the projects portfolio. */
+export const PROJECT_CATEGORIES = [
+  "tiles",
+  "electrical",
+  "plumbing",
+  "water-towers",
+  "solar",
+  "general",
+] as const;
+
+export const telLink = (phone: string) => `tel:${(phone || "").replace(/[^\d+]/g, "")}`;
 
 export const categoryLabel = (c: string) => CATEGORY_LABELS[c] ?? c;
