@@ -72,6 +72,35 @@ export async function deleteRow(table: CmsTable, id: string): Promise<void> {
   if (error) throw new Error((error as { message: string }).message);
 }
 
+const MEDIA_BUCKET = "site-media";
+/** Signed-URL lifetime for uploaded media (10 years) — the bucket is private. */
+const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10;
+
+/** Uploads a photo or video to storage and returns a long-lived public-readable URL. */
+export async function uploadMediaFile(file: File): Promise<{ url: string; path: string }> {
+  const ext = (file.name.split(".").pop() ?? "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const path = `uploads/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await supabase.storage
+    .from(MEDIA_BUCKET)
+    .upload(path, file, { cacheControl: "31536000", upsert: false, contentType: file.type });
+  if (error) throw new Error(error.message);
+  const { data, error: signError } = await supabase.storage
+    .from(MEDIA_BUCKET)
+    .createSignedUrl(path, SIGNED_URL_TTL);
+  if (signError || !data?.signedUrl) throw new Error(signError?.message ?? "Could not sign URL.");
+  return { url: data.signedUrl, path };
+}
+
+/** Removes an uploaded file from storage. Ignores media that lives on an external URL. */
+export async function deleteMediaFile(url: string): Promise<void> {
+  const marker = `/${MEDIA_BUCKET}/`;
+  const idx = url.indexOf(marker);
+  if (idx === -1) return;
+  const path = url.slice(idx + marker.length).split("?")[0];
+  if (!path) return;
+  await supabase.storage.from(MEDIA_BUCKET).remove([decodeURIComponent(path)]);
+}
+
 export async function listSettings(): Promise<Record<string, Record<string, unknown>>> {
   const { data, error } = await db.from("site_settings").select("key,value");
   if (error) throw new Error((error as { message: string }).message);
