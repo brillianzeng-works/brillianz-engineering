@@ -308,7 +308,7 @@ function HomePage() {
           <SectionHeading
             eyebrow="Testimonials"
             title={home.trust_title ?? "Why clients trust us"}
-            body={home.trust_body}
+            {...(home.trust_body ? { body: home.trust_body } : {})}
           />
           <div className="mt-14 grid gap-8 md:grid-cols-3">
             {data.testimonials.slice(0, 3).map((t, i) => (
