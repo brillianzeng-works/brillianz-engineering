@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
+Disallow: /reset-password
 
 Sitemap: https://brillianz-engineering.lovable.app/sitemap.xml
-Disallow: /reset-password
