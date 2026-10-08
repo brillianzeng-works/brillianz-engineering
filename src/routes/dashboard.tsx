@@ -6,6 +6,7 @@ import { PageHero } from "@/components/site/blocks";
 import { claimAdmin, importStarterContent } from "@/lib/cms-admin";
 import { EnquiriesPanel, SettingsPanel, CollectionPanel } from "@/components/admin/panels";
 import { useSaver } from "@/components/admin/fields";
+import { MediaPanel } from "@/components/admin/media-panel";
 
 export const Route = createFileRoute("/dashboard")({
   ssr: false,
@@ -168,7 +169,7 @@ function Dashboard() {
               {tab === "Site content" && <SettingsPanel />}
               {tab === "Services" && <CollectionPanel table="services" />}
               {tab === "Projects" && <CollectionPanel table="projects" />}
-              {tab === "Media" && <CollectionPanel table="media" />}
+              {tab === "Media" && <MediaPanel />}
               {tab === "Testimonials" && <CollectionPanel table="testimonials" />}
               {tab === "FAQs" && <CollectionPanel table="faqs" />}
             </div>
