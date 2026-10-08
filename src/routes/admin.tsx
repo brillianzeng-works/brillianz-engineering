@@ -128,6 +128,24 @@ function AdminLogin() {
             >
               {busy ? "Signing in…" : "Sign in"}
             </button>
+            <button
+              type="button"
+              className="mt-4 w-full text-center text-sm text-primary underline"
+              onClick={async () => {
+                if (!email) {
+                  setMessage("Enter your email above first, then click Forgot password.");
+                  return;
+                }
+                await supabase.auth.resetPasswordForEmail(email, {
+                  redirectTo: `${window.location.origin}/reset-password`,
+                });
+                setMessage(
+                  "If that email belongs to an account, a password reset link has been sent. Check your inbox.",
+                );
+              }}
+            >
+              Forgot password?
+            </button>
           </form>
         )}
         {!signedIn && setupQuery.data?.needsSetup && (

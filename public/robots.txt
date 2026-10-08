@@ -4,3 +4,4 @@ Disallow: /admin
 Disallow: /dashboard
 
 Sitemap: https://brillianz-engineering.lovable.app/sitemap.xml
+Disallow: /reset-password
