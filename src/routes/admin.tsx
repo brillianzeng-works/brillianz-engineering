@@ -136,11 +136,15 @@ function AdminLogin() {
                   setMessage("Enter your email above first, then click Forgot password.");
                   return;
                 }
-                await supabase.auth.resetPasswordForEmail(email, {
+                setBusy(true);
+                const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
                   redirectTo: `${window.location.origin}/reset-password`,
                 });
+                setBusy(false);
                 setMessage(
-                  "If that email belongs to an account, a password reset link has been sent. Check your inbox.",
+                  error
+                    ? `Could not send the reset email: ${error.message}. Please wait a few minutes and try again.`
+                    : "If that email belongs to an administrator account, a one-time reset link has been sent. It expires in 1 hour — check your inbox and spam folder.",
                 );
               }}
             >
