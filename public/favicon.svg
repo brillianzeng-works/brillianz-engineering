@@ -1,0 +1,51 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="metal" x1="88" y1="80" x2="420" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F7FA"/>
+      <stop offset="0.28" stop-color="#B9C6D0"/>
+      <stop offset="0.5" stop-color="#E8EDF2"/>
+      <stop offset="0.74" stop-color="#8D9AA8"/>
+      <stop offset="1" stop-color="#EDF3F8"/>
+    </linearGradient>
+    <linearGradient id="gearEdge" x1="102" y1="100" x2="396" y2="412" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#213D57"/>
+      <stop offset="0.5" stop-color="#0B233B"/>
+      <stop offset="1" stop-color="#122C45"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="110" y1="120" x2="382" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EB5FF"/>
+      <stop offset="0.34" stop-color="#0A7AD9"/>
+      <stop offset="0.7" stop-color="#0F4EA3"/>
+      <stop offset="1" stop-color="#062A5F"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="135" y1="172" x2="395" y2="324" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16C2FF"/>
+      <stop offset="0.48" stop-color="#0E87FF"/>
+      <stop offset="1" stop-color="#0056D8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#05203D" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <g>
+      <circle cx="256" cy="256" r="212" fill="url(#metal)" stroke="url(#gearEdge)" stroke-width="22"/>
+      <g fill="url(#metal)" stroke="url(#gearEdge)" stroke-width="18" stroke-linejoin="round">
+        <path d="M89 201L127 201L141 150L171 164L168 126L208 118L203 81L247 94L246 55L282 55L282 94L291 81L331 118L365 126L362 164L392 150L406 201H444V244H405L391 292L432 306L423 345L383 354L391 393L349 415L335 367L292 374L297 415H249L250 374L206 367L192 415L149 393L158 354L118 345L109 306L150 292L136 244H97L89 201Z"/>
+      </g>
+      <circle cx="256" cy="256" r="168" fill="#EAF2F7" fill-opacity="0.65"/>
+      <circle cx="256" cy="256" r="154" fill="url(#metal)" stroke="url(#gearEdge)" stroke-width="14"/>
+    </g>
+
+    <g>
+      <path d="M245 132C150 132 112 220 112 256C112 332 155 390 245 390C316 390 350 353 372 311H314C286 333 271 339 247 339C201 339 176 307 176 258C176 208 200 175 244 175C266 175 291 181 316 202H373C351 157 315 132 245 132Z" fill="url(#blueGrad)" stroke="#DCEBFF" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M199 175H239C262 175 284 182 302 195C325 211 337 234 337 258C337 298 310 325 266 325H199V175ZM243 230L249 230C268 230 280 236 280 250C280 264 268 270 248 270H243V230Z" fill="#F7FBFF" fill-opacity="0.18"/>
+    </g>
+
+    <g>
+      <path d="M228 280L396 132L390 192L451 205L432 265L371 252L377 311L228 280Z" fill="url(#arrowGrad)" stroke="#DFF5FF" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M324 211L396 132" stroke="#EAFBFF" stroke-width="12" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
