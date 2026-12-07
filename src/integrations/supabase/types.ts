@@ -23,6 +23,7 @@ export type Database = {
           question: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -54,6 +55,7 @@ export type Database = {
           service: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -98,6 +100,7 @@ export type Database = {
           title: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           caption?: string | null
@@ -142,11 +145,11 @@ export type Database = {
           created_at: string
           description: string
           featured: boolean
-          gallery: Json
+          gallery: NonNullable<Json>
           id: string
           location: string | null
           published: boolean
-          scope: Json
+          scope: NonNullable<Json>
           seo_description: string | null
           seo_title: string | null
           slug: string
@@ -158,6 +161,7 @@ export type Database = {
           video_url: string | null
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           client?: string | null
@@ -165,11 +169,11 @@ export type Database = {
           created_at?: string
           description?: string
           featured?: boolean
-          gallery?: Json
+          gallery?: NonNullable<Json>
           id?: string
           location?: string | null
           published?: boolean
-          scope?: Json
+          scope?: NonNullable<Json>
           seo_description?: string | null
           seo_title?: string | null
           slug: string
@@ -188,11 +192,11 @@ export type Database = {
           created_at?: string
           description?: string
           featured?: boolean
-          gallery?: Json
+          gallery?: NonNullable<Json>
           id?: string
           location?: string | null
           published?: boolean
-          scope?: Json
+          scope?: NonNullable<Json>
           seo_description?: string | null
           seo_title?: string | null
           slug?: string
@@ -211,11 +215,11 @@ export type Database = {
           banner_url: string | null
           created_at: string
           description: string
-          features: Json
+          features: NonNullable<Json>
           icon: string
           id: string
           media_category: string | null
-          process: Json
+          process: NonNullable<Json>
           published: boolean
           seo_description: string | null
           seo_title: string | null
@@ -228,15 +232,16 @@ export type Database = {
           video_poster_url: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           banner_url?: string | null
           created_at?: string
           description?: string
-          features?: Json
+          features?: NonNullable<Json>
           icon?: string
           id?: string
           media_category?: string | null
-          process?: Json
+          process?: NonNullable<Json>
           published?: boolean
           seo_description?: string | null
           seo_title?: string | null
@@ -253,11 +258,11 @@ export type Database = {
           banner_url?: string | null
           created_at?: string
           description?: string
-          features?: Json
+          features?: NonNullable<Json>
           icon?: string
           id?: string
           media_category?: string | null
-          process?: Json
+          process?: NonNullable<Json>
           published?: boolean
           seo_description?: string | null
           seo_title?: string | null
@@ -276,17 +281,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -301,6 +307,7 @@ export type Database = {
           role: string | null
           sort: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -330,6 +337,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
